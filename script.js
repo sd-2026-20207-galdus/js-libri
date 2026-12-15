@@ -15,7 +15,7 @@ async function nomeFunc() {
 
 console.log(libri)
 
-// metodo che funziona ma costa più risorse
+// metodo che funziona, ma costa più risorse
 
 // libri.array.forEach(libro => {
 //     listatoLibri.innerHTML += ` 
@@ -47,7 +47,8 @@ listatoLibri.innerHTML = libri.map(libro => {
           <div class="meta">
             <h2>${libro.titolo}</h2>
             <p>${libro.autore}</p>
-            <p> ${libro.genere}
+            <p> ${libro.genere} </p>
+            <p> prezzo: ${libro.prezzo} € </p>
             <a href="${libro.link_acquisto}">Visualizza dettaglio</a>
           </div>
         </article>
