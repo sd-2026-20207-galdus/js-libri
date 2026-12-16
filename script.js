@@ -9,13 +9,9 @@ const endpoint = "http://127.0.0.1:5500/libri.json"
 
 // const libri = await response.json()
 
-let isLoading = false
-
-
 
 async function fetchData() {
   try {
-    isLoading = true
     listatoLibri.innerHTML = "caricamento in corso"
     const response = await fetch(endpoint)
 
@@ -33,7 +29,6 @@ async function fetchData() {
   }
 
   finally {
-    isLoading = false
     console.log("operazione completata")
   }
 
@@ -68,12 +63,10 @@ const libri = await fetchData()
 
 console.log(libri)
 
-if (isLoading) {
-  listatoLibri.innerHTML = "caricamento in corso"
-} else {
 
-  listatoLibri.innerHTML = libri.map(libro => {
-    const html = `
+
+listatoLibri.innerHTML = libri.map(libro => {
+  const html = `
      <li class="libro">
     <article>
           <div class="media">
@@ -88,6 +81,6 @@ if (isLoading) {
           </div>
         </article>
                 </li>`
-    return html
-  }).join("")
-}
+  return html
+}).join("")
+
