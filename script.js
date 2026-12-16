@@ -5,15 +5,40 @@ const endpoint = "http://127.0.0.1:5500/libri.json"
 //     .then(response => response.json)
 //     .then(data => console.log(data))
 
-const response = await fetch(endpoint)
+// const response = await fetch(endpoint)
 
-const libri = await response.json()
+// const libri = await response.json()
 
-async function nomeFunc() {
+let isLoading = false
+
+
+
+async function fetchData() {
+  try {
+    isLoading = true
+    listatoLibri.innerHTML = "caricamento in corso"
+    const response = await fetch(endpoint)
+
+    const libri = await response.json()
+    console.log(libri)
+
+    return libri
+
+  }
+
+  catch (error) {
+    console.error(error)
+    listatoLibri.innerHTML = "i libri non si sono caricati, riprova più tardi"
+
+  }
+
+  finally {
+    isLoading = false
+    console.log("operazione completata")
+  }
 
 }
 
-console.log(libri)
 
 // metodo che funziona, ma costa più risorse
 
@@ -35,9 +60,19 @@ console.log(libri)
 
 //     `
 
-// });
+// qui devo dichiarare la variabile libri, perchè anche se libri è nel return, comunque non è disponibile globalmente,
+// all'interno della funzione non è accessibile all'esterno.
+// Uso await per aspettare che la Promise venga risolta e recuperare il valore.
+// posso usare await fuori da una funzione async, perchè è un top level await introdotto tramite un javascript module nell'html quando ho collegato lo script:  <script src="script.js" type="module"></script>
+const libri = await fetchData()
 
-listatoLibri.innerHTML = libri.map(libro => {
+console.log(libri)
+
+if (isLoading) {
+  listatoLibri.innerHTML = "caricamento in corso"
+} else {
+
+  listatoLibri.innerHTML = libri.map(libro => {
     const html = `
      <li class="libro">
     <article>
@@ -54,4 +89,5 @@ listatoLibri.innerHTML = libri.map(libro => {
         </article>
                 </li>`
     return html
-}).join("")
+  }).join("")
+}
